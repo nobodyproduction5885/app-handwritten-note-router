@@ -1,0 +1,61 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/handwritten-note-router/provider-profiles-v1.schema.json",
+  "title": "Handwritten Note Router Provider Profiles v1",
+  "type": "object",
+  "required": ["schema_version", "providers"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 1},
+    "providers": {
+      "type": "array",
+      "maxItems": 16,
+      "items": {"$ref": "#/$defs/externalCommand"}
+    }
+  },
+  "$defs": {
+    "argument": {
+      "type": "string",
+      "maxLength": 512,
+      "pattern": "^(?:[^{}\\u0000-\\u001f]|\\{input\\})*$",
+      "not": {"pattern": "\\{input\\}(?:[^{}]|\\{input\\})*\\{input\\}"}
+    },
+    "externalCommand": {
+      "type": "object",
+      "required": [
+        "kind", "id", "enabled", "executable", "arguments", "timeout_seconds",
+        "max_stdout_bytes", "max_stderr_bytes", "response_format"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "kind": {"const": "external_command"},
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9-]{2,63}$",
+          "not": {"enum": ["plain-text", "preserved-transcription", "tesseract"]}
+        },
+        "enabled": {"type": "boolean"},
+        "executable": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2048,
+          "pattern": "^(?:[A-Za-z]:[\\\\/]|/)(?:\\S|\\S[^\\u0000-\\u001f]*\\S)$",
+          "not": {"pattern": "^[\\\\/]{2}"}
+        },
+        "arguments": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 32,
+          "items": {"$ref": "#/$defs/argument"},
+          "contains": {"type": "string", "pattern": "\\{input\\}"},
+          "minContains": 1,
+          "maxContains": 1
+        },
+        "timeout_seconds": {"type": "number", "minimum": 0.1, "maximum": 300},
+        "max_stdout_bytes": {"type": "integer", "minimum": 1, "maximum": 4194304},
+        "max_stderr_bytes": {"type": "integer", "minimum": 1, "maximum": 4194304},
+        "response_format": {"const": "json"}
+      }
+    }
+  }
+}

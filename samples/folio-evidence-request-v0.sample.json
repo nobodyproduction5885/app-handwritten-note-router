@@ -1,0 +1,132 @@
+{
+  "contract_version": "capture-evidence-v0",
+  "record_type": "processing_request",
+  "request_id": "fe0d1234-1234-4234-8234-000000000001",
+  "correlation_id": "fe0d1234-1234-4234-8234-000000000002",
+  "parent_request_id": "fe0d1234-1234-4234-8234-000000000003",
+  "origin": "folio-ocr-workspace",
+  "capability": "semantic_interpretation",
+  "created_at": "2026-10-06T12:00:00Z",
+  "delivery_authorized": false,
+  "sources": [
+    {
+      "source_id": "page-synthetic-1",
+      "authority": "folio-ocr-workspace",
+      "media_type": "image/png",
+      "revision": "canonical-synthetic-1",
+      "label": "Synthetic garden note, page 1",
+      "coordinate_basis": {
+        "units": "source_pixel",
+        "width": 1200,
+        "height": 1600,
+        "page_id": "page-synthetic-1",
+        "page_ordinal": 1
+      }
+    },
+    {
+      "source_id": "page-synthetic-2",
+      "authority": "folio-ocr-workspace",
+      "media_type": "image/png",
+      "revision": "canonical-synthetic-2",
+      "label": "Synthetic garden note, page 2",
+      "coordinate_basis": {
+        "units": "source_pixel",
+        "width": 1200,
+        "height": 1600,
+        "page_id": "page-synthetic-2",
+        "page_ordinal": 2
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "fragment_id": "region-synthetic-1",
+      "source_id": "page-synthetic-1",
+      "authority": "folio-ocr-workspace",
+      "kind": "text_region",
+      "review_state": {"text_review": "verified"},
+      "revision": "canonical-synthetic-1",
+      "text": "Could a small rain barrel",
+      "raw_text": "Could a small rain barreI",
+      "language": "en",
+      "confidence": 0.94,
+      "region_type": "paragraph",
+      "order": 1,
+      "spatial_locator": {
+        "page_id": "page-synthetic-1",
+        "bbox": {"x": 120, "y": 220, "w": 780, "h": 60},
+        "width": 1200,
+        "height": 1600,
+        "units": "source_pixel",
+        "geometry_provenance": "ocr"
+      },
+      "provenance": {
+        "processor_id": "synthetic-ocr",
+        "provider_version": "fixture-1",
+        "evidence_run_ids": ["ocr-run-synthetic-1"],
+        "created_at": "2026-10-06T11:00:00Z",
+        "reviewed_at": "2026-10-06T11:30:00Z",
+        "reviewer_id": "synthetic-reviewer"
+      }
+    },
+    {
+      "fragment_id": "region-synthetic-2",
+      "source_id": "page-synthetic-1",
+      "authority": "folio-ocr-workspace",
+      "kind": "text_region",
+      "review_state": {"text_review": "verified"},
+      "revision": "canonical-synthetic-1",
+      "text": "supply the greenhouse",
+      "raw_text": "supply the green house",
+      "language": "en",
+      "confidence": 0.91,
+      "region_type": "paragraph",
+      "order": 2,
+      "spatial_locator": {
+        "page_id": "page-synthetic-1",
+        "bbox": {"x": 120, "y": 520, "w": 720, "h": 60},
+        "width": 1200,
+        "height": 1600,
+        "units": "source_pixel",
+        "geometry_provenance": "manual"
+      },
+      "provenance": {
+        "processor_id": "synthetic-ocr",
+        "provider_version": "fixture-1",
+        "evidence_run_ids": ["ocr-run-synthetic-1", "ocr-run-synthetic-2"],
+        "reviewed_at": "2026-10-06T11:30:00Z"
+      }
+    },
+    {
+      "fragment_id": "region-synthetic-3",
+      "source_id": "page-synthetic-2",
+      "authority": "folio-ocr-workspace",
+      "kind": "text_region",
+      "review_state": {"text_review": "verified"},
+      "revision": "canonical-synthetic-2",
+      "text": "during a dry week?",
+      "language": "en",
+      "confidence": 0.88,
+      "region_type": "paragraph",
+      "order": 1,
+      "spatial_locator": {
+        "page_id": "page-synthetic-2",
+        "bbox": {"x": 100, "y": 140, "w": 620, "h": 64},
+        "width": 1200,
+        "height": 1600,
+        "units": "source_pixel",
+        "geometry_provenance": "estimated"
+      },
+      "provenance": {
+        "processor_id": "synthetic-ocr",
+        "provider_version": "fixture-1",
+        "evidence_run_ids": ["ocr-run-synthetic-3"],
+        "reviewed_at": "2026-10-06T11:30:00Z"
+      }
+    }
+  ],
+  "options": {
+    "logical_note_id": "note-synthetic-garden",
+    "fragment_groups": [["region-synthetic-1", "region-synthetic-2", "region-synthetic-3"]]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://local.invalid/handwritten-note-router/outbox-envelope.schema.json",
+  "title": "OutboxEnvelope",
+  "type": "object",
+  "required": ["schema_version", "destination", "route_key", "routed_at", "source", "object", "routing"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "destination": {"type": "string"},
+    "route_key": {"type": "string"},
+    "routed_at": {"type": "string"},
+    "source": {
+      "type": "object",
+      "required": ["capture_id", "object_id"],
+      "properties": {
+        "capture_id": {"type": "string"},
+        "object_id": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "object": {"type": "object"},
+    "routing": {
+      "type": "object",
+      "required": ["confidence", "reason"],
+      "properties": {
+        "confidence": {"type": "number", "minimum": 0, "maximum": 1},
+        "reason": {"type": "string"}
+      }
+    }
+  }
+}

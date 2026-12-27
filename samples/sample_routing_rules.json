@@ -1,0 +1,17 @@
+{
+  "schema_version": 1,
+  "thresholds": {"auto_route": 0.9, "needs_review": 0.7},
+  "tag_routes": {
+    "#P": {"destination": "prompt_vault", "route_key": "Inbox"},
+    "#T": {"destination": "planner_buckets", "route_key": "Inbox"},
+    "#I": {"destination": "planner_buckets", "route_key": "Ideas"},
+    "#K": {"destination": "knowledge", "route_key": "Inbox"}
+  },
+  "kind_routes": {
+    "task": {"destination": "planner_buckets", "route_key": "Inbox"},
+    "idea": {"destination": "planner_buckets", "route_key": "Ideas"},
+    "prompt": {"destination": "prompt_vault", "route_key": "Inbox"},
+    "reference": {"destination": "knowledge", "route_key": "Inbox"},
+    "question": {"destination": "knowledge", "route_key": "Questions"}
+  }
+}
