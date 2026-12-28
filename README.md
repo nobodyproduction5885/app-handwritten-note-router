@@ -1,25 +1,33 @@
 # Handwritten Note Router
 
-Organize handwritten notes and route them to the appropriate collection.
+**Developer tool** · Source under review
 
-## Source overview
+Review handwritten notes and prepare routing decisions for local collections.
 
-The workspace includes `tests/`, `schemas/`.
+[Current scope](docs/STATUS.md) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
 
-See `pyproject.toml` for dependencies and toolchain settings.
+## Try a small example
 
-This source snapshot is under review. Some assets, datasets and local configuration may be absent. The checks below cover selected components. Full runtime behavior remains unverified.
+Start with [`samples/folio-evidence-request-v0.sample.json`](samples/folio-evidence-request-v0.sample.json).
 
-## Local data
+Trace a sample request to a proposed destination without sending it. Check the extracted text, confidence and recipient. Actual delivery requires a separately matched integration revision.
 
-Keep personal workspaces, browser profiles, credentials, backups and exports outside this checkout. Use fictional test inputs. Review changes in a separate copy before sharing. Ignore rules cannot protect tracked files.
+## Scope and data
 
+Use fictional notes for local review. Integrations with Planner and Prompt Vault have no configured revision, so verified delivery remains unavailable.
 
-## Source checks
+Use fictional inputs in a separate workspace. Keep credentials, personal data, exports and backups outside the checkout.
 
-- Private integration revisions are unconfigured. Do not use this edition for verified handoffs until the integration owners supply and validate matching revisions.
-- Build the Python wheel with python -m build --wheel.
+## Check the source
+
+Use a dedicated Python environment that meets the [project requirements](pyproject.toml). Install the Python `build` frontend in that environment before building a wheel. Start in a clean checkout at the repository root.
+
+```sh
+python -m build --wheel
+```
+
+These checks cover selected components. See [validation boundaries](docs/STATUS.md) before using the results to assess a release.
 
 ## License
 
-Source-available evaluation. See the root license file for the applicable terms. Third-party material retains its own terms.
+[Source-available evaluation](LICENSE) applies to the original project material. Third-party components retain their own terms.
