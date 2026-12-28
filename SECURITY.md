@@ -13,3 +13,7 @@ Reports about the current default branch are useful for this source edition. No 
 Use fictional notes for local review. Integrations with Planner and Prompt Vault have no configured revision, so verified delivery remains unavailable.
 
 Use an isolated copy for evaluation. Inspect installation scripts and dependencies before enabling them. Keep local listeners on loopback unless you have reviewed authentication and network access. Protect backups independently from the checkout.
+
+## Optional image support
+
+The base installation does not require Pillow. Keep the image extra disabled when working only with text. If you need images, use trusted samples and check the installed Pillow version against [the ImageMath advisory](https://github.com/python-pillow/Pillow/security/advisories/GHSA-rr9w-vmjp-9cg9). The advisory lists 13.1.0 as the fixed version. Avoid the affected evaluator and update when a patched build is available.
